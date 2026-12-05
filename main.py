@@ -36,6 +36,12 @@ def get_steam_status():
 
     game = player.get("gameextrainfo")
     state = player.get("personastate", 0)
+    print(
+        "Steam API status: "
+        f"persona_state={state}, "
+        f"game={game!r}, "
+        f"profile_visibility={player.get('communityvisibilitystate')}"
+    )
 
     if game:
         status = f"🎮 Currently Playing\n\n🕹️ {game}\n\n🟢 Playing on Steam"
