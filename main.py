@@ -87,7 +87,24 @@ def main():
             body = exc.response.text if exc.response is not None else str(exc)
             if status_code != 400:
                 raise
-            print(f"Existing message could not be edited; sending a replacement. {body}")
+
+            # Telegram returns HTTP 400 when the new text is identical.
+            # That means the status is already up to date; keep the same ID.
+            try:
+                error_description = exc.response.json().get("description", "").lower()
+            except (ValueError, AttributeError):
+                error_description = ""
+
+            if "message is not modified" in error_description:
+                print(f"Telegram message {MESSAGE_ID} is already up to date; keeping it.")
+                return
+
+            # Only replace the message if Telegram says it no longer exists
+            # or cannot be edited. Other 400 errors should remain visible.
+            if "message to edit not found" not in error_description and "message can't be edited" not in error_description:
+                raise
+
+            print(f"Existing message is unavailable; sending a replacement. {body}")
 
     result = telegram_request(
         "sendMessage",
