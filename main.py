@@ -45,7 +45,6 @@ message = (
     "━━━━━━━━━━━━━━━━\n\n"
     f"{status}\n\n"
     f"https://steamcommunity.com/profiles/{STEAM_ID}/\n"
-    f"🕒 Last update: {updated}"
 )
 
 api = f"https://api.telegram.org/bot{BOT_TOKEN}/"
