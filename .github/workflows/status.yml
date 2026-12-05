@@ -40,10 +40,10 @@ jobs:
 
       - name: Save Telegram message ID
         run: |
-          if ! git diff --quiet -- message_id.txt; then
+          git add message_id.txt
+          if ! git diff --cached --quiet -- message_id.txt; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add message_id.txt
             git commit -m "Save Telegram message ID"
             git push origin HEAD:main
           fi
