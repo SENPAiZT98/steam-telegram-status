@@ -38,7 +38,6 @@ elif state == 0:
 else:
     status = "🟢 Online on Steam\n\nNot currently playing a game."
 
-updated = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
 
 message = (
     "🎮 STEAM LIVE STATUS\n"
